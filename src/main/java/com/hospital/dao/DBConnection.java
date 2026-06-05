@@ -13,16 +13,16 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    private static final String MYSQLDATABASE = envOrDefault("MYSQLDATABASE", "localhost");
-    private static final String MYSQLHOST = envOrDefault("MYSQLHOST", "3306");
-    private static final String MYSQL_DB = envOrDefault("MYSQLDATABASE", "hospital_hms");
+    private static final String MYSQL_HOST = envOrDefault("MYSQL_HOST", "localhost");
+    private static final String MYSQL_PORT = envOrDefault("MYSQL_PORT", "3306");
+    private static final String MYSQL_DB = envOrDefault("MYSQL_DB", "hospital_hms");
     private static final String URL = envOrDefault("MYSQL_URL",
-            "jdbc:mysql://" + MYSQLDATABASE + ":" + MYSQLHOST + "/" + MYSQLDATABASE +
+            "jdbc:mysql://" + MYSQL_HOST + ":" + MYSQL_PORT + "/" + MYSQL_DB +
             "?useUnicode=true" +
             "&characterEncoding=UTF-8" +
             "&serverTimezone=Asia/Ho_Chi_Minh");
-    private static final String USER = envOrDefault("MYSQLUSER", "root");
-    private static final String PASSWORD = envOrDefault("MYSQLPASSWORD", "1234");
+    private static final String USER = envOrDefault("MYSQL_USER", "root");
+    private static final String PASSWORD = envOrDefault("MYSQL_PASSWORD", "1234");
     
     static {
         try {
